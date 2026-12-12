@@ -2,6 +2,15 @@
 
 Source-only archive prepared 8 December 2026 for R1-M5 and R2-M14. The archive contains source and execution notes. Dataset access is obtained individually through PhysioNet. Restricted inputs, patient-level data and derivatives, credentials, training certificates and internal session logs remain in their authorized environments.
 
+## Locate the journal comparators
+
+Download and extract Additional file 2 (Reproducibility code and aggregate
+outputs) outside this source checkout. Replace `/path/to/journal_attachment`
+in the commands below with the absolute path to the extracted directory
+containing `revision_aggregate/`. The comparator files are archived aggregate
+estimates from the corresponding patient-cluster draws. Work in the authorised
+local environment described below and use the corresponding frozen inputs.
+
 ## Reproduce V10 from authorized frozen inputs
 
 Python 3.9.6 and the pinned libraries were used in the original replay. Use an authorized local environment and point to the frozen S13 and S14 directories. The entry point checks the SHA-256 of the six analysis inputs, then emits aggregate estimates. The loader also requires S14r3_16_empirical_lagged_neq_positivity.csv in the weights directory. Set `--draws 1000` for the complete original patient-cluster replay or use `--draws 3` for a short execution check.
@@ -78,7 +87,7 @@ python audit_sicdb_eligibility.py \
 
 With the authorised input configuration for the earlier recovery analyses, run:
 
-    python source/scientific_closeout/run_lactate_trend.py --output /path/to/authorised/aggregates --focused-draws revision_aggregate/audit_followup/aggregate/focused_cluster_replicates_aggregate.csv
+    python source/scientific_closeout/run_lactate_trend.py --output /path/to/authorised/aggregates --focused-draws "/path/to/journal_attachment/revision_aggregate/audit_followup/aggregate/focused_cluster_replicates_aggregate.csv"
 
 This audit uses the original patient draws and verifies three paired comparator
 replicates. It reports the specimen and result-entry clocks and adds one
@@ -106,7 +115,7 @@ Configure the same authorised MIMIC-IV catalogue and frozen inputs as for
 the lactate analysis. The policy screen also uses SICdb 1.0.8 pressor
 intervals and the S12 eligible-decision file. Run:
 
-    python source/substantive_followup/run_recovery_proxies.py --output /path/to/authorised/aggregates --comparator revision_aggregate/scientific_closeout/lactate_trend_cluster_draws_aggregate.csv
+    python source/substantive_followup/run_recovery_proxies.py --output /path/to/authorised/aggregates --comparator "/path/to/journal_attachment/revision_aggregate/scientific_closeout/lactate_trend_cluster_draws_aggregate.csv"
     python source/substantive_followup/audit_six_hour_support.py --output /path/to/authorised/six_hour_policy_support_aggregate.csv
 
 The new paired model refits IPCW on the result-available decisions and
@@ -121,8 +130,8 @@ and evidence under revision_aggregate.
 Use the documented authorised local release paths and frozen intermediates.
 The shared patient-draw comparators are in the journal supplement.
 
-    python source/remaining_questions/run_bleeding_sensitivity.py --output /path/to/authorised/aggregates --comparator revision_aggregate/substantive_followup/recovery_proxy_draws_aggregate.csv
-    python source/remaining_questions/run_timing_refits.py --output /path/to/authorised/aggregates --comparator revision_aggregate/audit_followup/aggregate/focused_cluster_replicates_aggregate.csv
+    python source/remaining_questions/run_bleeding_sensitivity.py --output /path/to/authorised/aggregates --comparator "/path/to/journal_attachment/revision_aggregate/substantive_followup/recovery_proxy_draws_aggregate.csv"
+    python source/remaining_questions/run_timing_refits.py --output /path/to/authorised/aggregates --comparator "/path/to/journal_attachment/revision_aggregate/audit_followup/aggregate/focused_cluster_replicates_aggregate.csv"
     python source/remaining_questions/audit_pacu_and_discharge.py --output /path/to/authorised/aggregates
     python source/remaining_questions/audit_safety_source.py --output /path/to/authorised/safety_aggregate.csv
     python source/remaining_questions/audit_ecmo_source.py --output /path/to/authorised/ecmo_aggregate.csv

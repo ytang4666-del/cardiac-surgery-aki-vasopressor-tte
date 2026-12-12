@@ -2,7 +2,7 @@
 
 Study-specific Python and SQL for the sequential target-trial emulation prepared for
 *Perioperative Medicine*. This release contains source, synthetic unit tests,
-dependency pins and execution notes. The release identifier is `r1-v10-final`.
+dependency pins and execution notes. The release identifier is `r1-v10-final-docs`. This documentation update retains the analysis source from `r1-v10-final`.
 
 ## Data access
 
@@ -47,7 +47,7 @@ and run `python -m pytest -m integration -q`.
 
 See [Execution and
 reproducibility](README_Code_Archive.md) for the exact commands, input directories
-and dependencies for the restricted-data replays.
+and dependencies for the restricted-data replays. Extract Additional file 2 from the journal submission or article to a separate directory for the archived aggregate comparators used by the paired sensitivity commands.
 
 ## What can be reproduced
 
